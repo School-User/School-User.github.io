@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VectorForge Visuals</title>
+<meta name="claude:search" content="VectorForge Visuals portfolio page for technical cutaway stills and animations of industrial equipment. A looping heat-exchanger cutaway leads, then a 4K still, three priced packages and three explainer samples. Dark charcoal with amber accents and a simple text wordmark.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0f13;--panel:#161a21;--ink:#eef1f5;--soft:#a9b1bd;--acc:#ffc24b;--line:#262c36}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:16ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:18px}
+h3{font-size:19px;margin:12px 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero.wide{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}.hero.wide video{aspect-ratio:16/9;max-height:none}.hero video{width:100%;max-height:78vh;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:10px}
+.lead{font-size:18px;color:var(--soft);margin-top:16px}
+.acc{color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card video{width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:8px}
+.card p{color:var(--soft);font-size:15px}
+.offer{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:8px 0 22px}
+.facts div{border-left:3px solid var(--acc);padding-left:14px}
+.facts b{display:block;font-family:"Red Hat Display",sans-serif;font-size:26px}
+.facts span{display:block;color:var(--soft);font-size:15px}.facts span.acc{color:var(--acc);font-weight:500;margin-top:6px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+ol.steps li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;counter-increment:s}
+ol.steps li::before{content:counter(s);display:block;color:var(--acc);font:700 22px "Red Hat Display",sans-serif}
+.note{color:var(--soft);font-size:14px}
+a{color:var(--acc)}
+.top{padding-block:18px 0}.mark{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}.wm{font:700 20px "Red Hat Display",sans-serif;letter-spacing:.01em}.tag{color:var(--soft);font-size:15px}
+.key{color:var(--soft);font-size:14px;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.dot.hot{background:#ff7a1a}.dot.cold{background:#2f9bff}
+@media(max-width:760px){.hero,.hero.wide{grid-template-columns:minmax(0,1fr)}.hero video{max-height:70vh}}
+.qbtn{display:inline-block;background:var(--acc);color:var(--bg);font-weight:600;padding:12px 22px;border-radius:6px;text-decoration:none;margin:14px 0}.qbtn:hover{filter:brightness(1.1)}.top .qbtn{margin:0 0 0 auto;padding:8px 16px}.mark{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+</style></head><body>
+<header class="band top"><div class="wrap mark"><span class="wm">VectorForge<span class="acc"> Visuals</span></span><span class="tag">Engineering made visible.</span><a class="qbtn" href="mailto:vectorforgevisuals@gmail.com?subject=Quote%20request">Request a quote</a></div></header>
+<section class="band"><div class="wrap hero wide">
+  <div>
+    <h1>Industrial equipment, <span class="acc">opened up</span></h1>
+    <p class="lead">Cutaway stills and animations that show how a machine works inside, for product pages, sales decks and trade-show screens. Built from your CAD or drawings, checked against your documents.</p>
+    <p class="note">Original demonstration: a generic shell-and-tube heat exchanger with circulation pump, modelled in Blender. Not a client product.</p>
+  </div>
+  <video src="hero_heat_exchanger_loop.mp4" poster="hero_poster.jpg" autoplay muted loop playsinline aria-label="Looping cutaway animation of an industrial heat exchanger"></video>
+</div>
+<p class="key wrap"><span><span class="dot hot"></span>Hot process fluid</span><span><span class="dot cold"></span>Chilled water and cooled fluid</span><span>Counter-current flow</span></p>
+</section>
+
+<section class="band"><div class="wrap">
+  <h2>Cutaway still</h2>
+  <img src="heat_exchanger_cutaway.jpg" alt="Cutaway still of a shell-and-tube heat exchanger showing the tube bundle, baffles and chilled-water flow" style="width:100%;border-radius:10px">
+  <p class="note" style="margin-top:10px">Delivered at 3840×2160.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Explainer samples</h2>
+  <div class="grid" id="samples"></div>
+</div></section>
+
+<section class="band offer"><div class="wrap">
+  <h2>Packages</h2>
+  <div class="facts">
+    <div><b>Technical cutaway</b><span>one 4K still, one view, up to 4 labels, 1 revision, 5 business days</span><span class="acc">$300</span></div>
+    <div><b>Exhibition loop</b><span>10–15 s seamless loop, one camera move, 1 revision, 10 business days</span><span class="acc">$600</span></div>
+    <div><b>Mechanism animation</b><span>30–45 s, storyboard approval, 2 revisions, about 3 weeks</span><span class="acc">from $1,800, after scoping</span></div>
+  </div>
+  <h3>What we need from you</h3>
+  <ol class="steps">
+    <li>CAD (STEP or STL) or clear drawings with key dimensions.</li>
+    <li>The facts and label text that must be right.</li>
+    <li>Brand colours and where it will be shown.</li>
+    <li>One person to approve, and a target date.</li>
+  </ol>
+  <p class="note" style="margin-top:18px">Not included: CAD repair beyond simplification, engineering certification, live-action footage, source files (quoted separately).</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p>VectorForge Visuals · Siddh Patel, founder · <a href="mailto:vectorforgevisuals@gmail.com">vectorforgevisuals@gmail.com</a></p>
+  <p>Tell us what the visual should show, where it will be used, and any deadline.</p>
+  <a class="qbtn" href="mailto:vectorforgevisuals@gmail.com?subject=Quote%20request">Request a quote</a>
+</div></section>
+
+<script>{
+const s=[
+ {f:"01_heat_pump_cycle_44s.mp4",t:"Heat pump refrigerant cycle",d:"Follows the working fluid around a closed loop: compressor, condenser, expansion valve, evaporator and the reversing valve. 44 s."},
+ {f:"02_elevator_safety_gear_36s.mp4",t:"Elevator safety gear",d:"How an overspeed governor trips the safety gear and the wedges grip the rail. 36 s."},
+ {f:"03_planetary_gearbox_45s.mp4",t:"Planetary gearbox",d:"Sun, planets, carrier and ring: which part is held, which drives, and what that does to speed and torque. 45 s."}];
+document.getElementById("samples").innerHTML=s.map(x=>`<div class="card"><video src="${x.f}" poster="poster_${x.f.replace('.mp4','.jpg')}" controls playsinline preload="metadata" aria-label="${x.t}"></video><h3>${x.t}</h3><p>${x.d}</p></div>`).join("");
+}</script>
+</body></html>
