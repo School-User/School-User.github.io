@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/tokenmax.css">
 </head>
 <body>
 
@@ -49,7 +50,27 @@
   <div class="post">
     <div class="wrap">
 
-      <p><img src="../images/tokenmax.jpg" alt="The gold TokenMax card in front of seven cards, one per AI" width="1280" height="750" style="display:block;width:100%;height:auto;border-radius:18px"></p>
+      <div id="live" style="scroll-margin-top:90px"><div class="tm" data-start="21857997438">
+      <canvas class="tm-bg" aria-hidden="true"></canvas>
+      <span class="tm-row"><span>LIMITED EDITION</span><span class="tm-flag">LAST COUNT</span></span>
+      <canvas class="tm-title" aria-hidden="true"></canvas>
+      <span class="tm-year">January 1 - December 31, 2026</span>
+      <span class="tm-label"><span>TOTAL TOKENS USED</span><span class="tm-plus" aria-hidden="true"></span></span>
+      <canvas class="tm-num" aria-hidden="true"></canvas><span class="tm-sr">21,857,997,438 tokens in 2026.</span>
+      <noscript>21,857,997,438</noscript>
+      <span class="tm-kinds"></span>
+      <span class="tm-strip" aria-hidden="true"></span>
+      <span class="tm-legend"></span>
+      <span class="tm-foot"><span class="tm-sync"></span><span class="tm-note"></span></span>
+      </div></div>
+
+      <div class="tm-detail">
+        <div><b data-tm="new">–</b><p>New tokens: processed for the first time.</p>
+          <dl><div><dt>input</dt><dd data-tm="detail.input">–</dd></div><div><dt>input saved to cache</dt><dd data-tm="detail.cache_write">–</dd></div><div><dt>output</dt><dd data-tm="detail.output">–</dd></div></dl></div>
+        <div><b data-tm="cached">–</b><p>Cached tokens: context the AI had already read, read again at each step.</p>
+          <dl><div><dt>read from cache</dt><dd data-tm="detail.cache_read">–</dd></div></dl></div>
+      </div>
+      <div class="tm-cards" aria-label="One card per AI"></div>
 
       <h2>The number</h2>
       <p>As of December 25, 2026, my logs show 21.8 billion tokens for the year: about 66% Claude, 19% DeepSeek and 13% Codex. That sounds absurd until you see what it is made of. About 97% are cache reads, which is the same context being read again at every step of a long session.</p>
@@ -64,6 +85,9 @@
 
       <h2>The cards</h2>
       <p>The artwork is made of formulas. A terminal character is about twice as tall as it is wide, so a half block (<code>▀</code>) with separate text and background colors gives two square pixels. Seven small formulas draw a sunburst, deep water, a hexagon tunnel, a gem, an ink circle, crossing paths and twin stars. The edge of a card shows its rarity, from Common up to Mythic at 10 billion tokens.</p>
+
+      <h2>How it stays live</h2>
+      <p>Every 15 minutes, a server at home collects the counts from my machines and publishes one small file with the totals: tokens per AI, new and cached. No logs, prompts or machine details leave the house. This page loads that file and counts up when there is something new. If a machine is off, its last count stays.</p>
 
       <h2>What it can't see</h2>
       <p>It only knows what was logged. Browser chats leave no token counts, and some of my older logs are gone, so the real total is higher. <code>tokenmax --details</code> lists those gaps.</p>
@@ -82,5 +106,6 @@
     <a href="https://github.com/School-User">github.com/School-User</a>
   </div>
 </footer>
+<script src="../js/tokenmax.js" defer></script>
 </body>
 </html>
