@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenMax — Siddh Patel</title>
+<meta name="description" content="A command-line tool that counts a year of AI token use across tools and machines and shows it as collectible terminal cards.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='40'%20y2='40'%3E%3Cstop%20offset='0'%20stop-color='%239ece6a'/%3E%3Cstop%20offset='1'%20stop-color='%237dcfff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width='40'%20height='40'%20rx='8'%20fill='%2313141c'/%3E%3Cpath%20d='M29%2010C19%2010%2010%2012.5%2010%2017.5C10%2023%2030%2020.5%2030%2026C30%2031%2020%2032%2011%2029'%20fill='none'%20stroke='url(%23g)'%20stroke-width='4.5'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="../index.html#hero" aria-label="Siddh Patel — home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40">
+            <stop offset="0" stop-color="#9ece6a"/>
+            <stop offset="1" stop-color="#7dcfff"/>
+          </linearGradient>
+        </defs>
+        <path d="M29 10C19 10 10 12.5 10 17.5C10 23 30 20.5 30 26C30 31 20 32 11 29" fill="none" stroke="url(#logo-grad)" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <nav>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a><a href="../resume.html">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="post-head">
+    <div class="wrap">
+      <a class="back mono" href="../index.html#work">← Back to work</a>
+      <span class="cat">Command Line</span>
+      <h1>TokenMax</h1>
+      <p class="dek">I wanted one honest number: how many AI tokens did I use in 2026? Getting it meant reading six kinds of logs on several machines without counting anything twice. Then I turned the answer into collectible cards.</p>
+      <div class="tags">
+        <span>Python</span><span>SQLite</span><span>SSH</span><span>Terminal art</span><span>Claude Code</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="post">
+    <div class="wrap">
+
+      <p><img src="../images/tokenmax.jpg" alt="The gold TokenMax card in front of seven cards, one per AI" width="1280" height="750" style="display:block;width:100%;height:auto;border-radius:18px"></p>
+
+      <h2>The number</h2>
+      <p>As of December 25, 2026, my logs show 21.8 billion tokens for the year: about 66% Claude, 19% DeepSeek and 13% Codex. That sounds absurd until you see what it is made of. About 97% are cache reads, which is the same context being read again at every step of a long session.</p>
+
+      <h2>Why it's harder than adding up logs</h2>
+      <p>Every tool counts differently. Claude Code lists cached input separately, while Codex includes it in the input. OpenCode leaves reasoning out of the output, and Codex includes it. Add up the raw fields and you get the wrong answer, so each reader first brings its tool's numbers to the same form.</p>
+      <p>Copies were the bigger trap. When I first counted one of my servers, Codex looked like 1.3 billion tokens. Almost all of that was sessions copied over from my laptop. The real number was 17.6 million.</p>
+
+      <h2>A ledger that never forgets</h2>
+      <p>TokenMax stores each response in SQLite under the ID its own tool gave it. A copied session has the same IDs, so it adds nothing, and neither does refreshing twice. If a log gets deleted or a machine is off, the last verified count stays and the display says the total may be incomplete.</p>
+      <p>Other machines need no setup. The reader script is sent over SSH, runs there, and sends back its records. It only reads.</p>
+
+      <h2>The cards</h2>
+      <p>The artwork is made of formulas. A terminal character is about twice as tall as it is wide, so a half block (<code>▀</code>) with separate text and background colors gives two square pixels. Seven small formulas draw a sunburst, deep water, a hexagon tunnel, a gem, an ink circle, crossing paths and twin stars. The edge of a card shows its rarity, from Common up to Mythic at 10 billion tokens.</p>
+
+      <h2>What it can't see</h2>
+      <p>It only knows what was logged. Browser chats leave no token counts, and some of my older logs are gone, so the real total is higher. <code>tokenmax --details</code> lists those gaps.</p>
+
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/School-User/tokenmax">View on GitHub ↗</a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Siddh Patel</span>
+    <a href="https://github.com/School-User">github.com/School-User</a>
+  </div>
+</footer>
+</body>
+</html>
